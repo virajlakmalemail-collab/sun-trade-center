@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SUN TRADE CENTER - ත්‍රිවිධ ගෙවීම් සහිත වෙළඳ වේදිකාව</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Open Sans', sans-serif; }
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%); padding: 20px; min-height: 100vh; }
+        .main-container { max-width: 1600px; margin: 0 auto; background: rgba(255,255,255,0.85); border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); overflow: hidden; backdrop-filter: blur(2px); }
+        .header { background: #1e2a3a; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 4px solid #f39c12; }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-img { width: 60px; height: 60px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; color: #f39c12; box-shadow: 0 0 0 2px #f39c12; }
+        .site-title h1 { font-size: 1.8rem; letter-spacing: 1px; }
+        .site-title p { font-size: 0.8rem; opacity: 0.8; }
+        .top-windows { display: flex; gap: 15px; align-items: center; }
+        .business-login, .customer-info { background: #2c3e50; padding: 8px 16px; border-radius: 40px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.3s; }
+        .business-login:hover, .customer-info:hover { background: #f39c12; color: #1e2a3a; }
+        .points-badge { background: gold; color: #333; border-radius: 20px; padding: 4px 12px; font-weight: bold; }
+        .three-columns { display: flex; flex-wrap: wrap; }
+        .col-left { flex: 1.2; min-width: 260px; background: #fff9f0; padding: 20px; border-right: 1px solid #ddd; display: flex; flex-direction: column; gap: 20px; }
+        .facebook-timeline { background: #f0f2f5; border-radius: 20px; padding: 15px; }
+        .fb-placeholder { text-align: center; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .fb-login-form input { width: 100%; margin: 8px 0; padding: 8px; border-radius: 20px; border: 1px solid #ccc; }
+        .fb-login-form button { background: #4267B2; color: white; border: none; padding: 8px; border-radius: 20px; cursor: pointer; width: 100%; }
+        .messenger-bottom { background: #0084ff; color: white; padding: 12px; border-radius: 50px; text-align: center; font-weight: bold; cursor: pointer; }
+        .col-middle { flex: 3; min-width: 320px; padding: 20px; background: #ffffffcc; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-top: 20px; }
+        .product-card { background: white; border-radius: 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); overflow: hidden; transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { width: 100%; height: 180px; object-fit: cover; background: #eee; }
+        .product-info { padding: 15px; }
+        .product-title { font-size: 1.2rem; font-weight: bold; }
+        .product-price { color: #e67e22; font-size: 1.3rem; font-weight: bold; margin: 8px 0; }
+        .payment-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .pay-btn { flex: 1; padding: 8px 5px; border-radius: 40px; border: none; font-weight: bold; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .card-btn { background: #3498db; color: white; }
+        .pin-btn { background: #e67e22; color: white; }
+        .points-btn { background: #f1c40f; color: #2c3e50; }
+        .pay-btn:hover { opacity: 0.85; transform: scale(0.98); }
+        .admin-controls { margin-top: 30px; background: #ecf0f1; padding: 20px; border-radius: 24px; }
+        .col-right { flex: 1.2; min-width: 280px; background: #eef2f7; padding: 20px; border-left: 1px solid #ddd; display: flex; flex-direction: column; gap: 25px; }
+        .whatsapp-section, .pin-verification, .payment-methods { background: #fff; border-radius: 24px; padding: 18px; }
+        input, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 40px; border: 1px solid #ccc; }
+        button { background: #f39c12; font-weight: bold; cursor: pointer; }
+        button:hover { background: #e67e22; }
+        hr { margin: 15px 0; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+        .modal-content { background: white; padding: 30px; border-radius: 30px; width: 400px; max-width: 90%; }
+        .close { float: right; cursor: pointer; font-size: 24px; }
+        @media (max-width: 900px) { .three-columns { flex-direction: column; } }
+        .flash-msg { position: fixed; bottom: 20px; right: 20px; background: #2ecc71; color: white; padding: 12px 20px; border-radius: 40px; z-index: 999; }
+        .point-value { font-size: 0.7rem; color: #7f8c8d; }
+        .fb-loggedin { background: #e9f5e9; padding: 10px; border-radius: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-img"><i class="fas fa-sun"></i></div>
+            <div class="site-title"><h1>SUN TRADE CENTER</h1><p>Friendly Quality Service</p></div>
+        </div>
+        <div class="top-windows">
+            <div class="business-login" id="businessLoginBtn"><i class="fas fa-chart-line"></i> <span>ඇඩ්මින් ලොගින්</span></div>
+            <div class="customer-info" id="customerInfoBtn">
+                <i class="fas fa-user-circle"></i> 
+                <span id="customerStatus">පිවිසෙන්න / ලියාපදිංචි</span>
+                <span id="pointsDisplay" class="points-badge" style="display:none;">Points: 0</span>
+            </div>
+        </div>
+    </div>
+    <div class="three-columns">
+        <!-- LEFT COLUMN: Facebook Timeline + Messenger (integrated login) -->
+        <div class="col-left">
+            <div class="facebook-timeline">
+                <h4><i class="fab fa-facebook"></i> Facebook Timeline</h4>
+                <div id="fbLoginBox" class="fb-placeholder">
+                    <i class="fab fa-facebook" style="font-size:48px; color:#4267B2;"></i>
+                    <p>Facebook ගිණුමට පිවිසෙන්න</p>
+                    <div class="fb-login-form">
+                        <input type="text" id="fbEmail" placeholder="Facebook Email/Phone">
+                        <input type="password" id="fbPassword" placeholder="මුරපදය">
+                        <button id="mockFbLoginBtn">ලොග් වන්න</button>
+                    </div>
+                    <div id="fbLoggedInStatus" style="display:none;" class="fb-loggedin">
+                        <i class="fas fa-check-circle"></i> Facebook සම්බන්ධ විය<br>
+                        <button id="fbLogoutBtn" style="background:#ccc; color:black;">ඉවත් වන්න</button>
+                    </div>
+                </div>
+            </div>
+            <div class="messenger-bottom"><i class="fab fa-facebook-messenger"></i> Messenger තුළ කතාබස් කරන්න</div>
+        </div>
+
+        <!-- MIDDLE COLUMN: Products -->
+        <div class="col-middle">
+            <h2><i class="fas fa-store"></i> අපගේ භාණ්ඩ හා සේවා</h2>
+            <div id="productList" class="product-grid"></div>
+            <div id="adminPanel" style="display:none;" class="admin-controls">
+                <h3><i class="fas fa-tools"></i> පරිපාලක පාලන පුවරුව</h3>
+                <div style="background:white; padding:15px; border-radius:24px;">
+                    <h4>නව භාණ්ඩයක් එක් කරන්න</h4>
+                    <input type="text" id="newProductName" placeholder="නිෂ්පාදන නම">
+                    <input type="number" id="newProductPrice" placeholder="මිල (Rs)">
+                    <input type="text" id="newProductImg" placeholder="රූප URL (optional)">
+                    <input type="text" id="newProductDesc" placeholder="විස්තරය">
+                    <button id="addProductBtn"><i class="fas fa-plus-circle"></i> භාණ්ඩය එකතු කරන්න</button>
+                </div>
+                <hr>
+                <div id="adminProductList"></div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: WhatsApp PIN Verification & Payment Info -->
+        <div class="col-right">
+            <div class="whatsapp-section">
+                <i class="fab fa-whatsapp" style="font-size:40px; color:#25D366;"></i>
+                <h4>WhatsApp PIN ගෙවීම් තහවුරු කිරීම</h4>
+                <p>“PIN ගෙවීම” ඔබා WhatsApp PIN එක ලබාගෙන පහත ඇතුළත් කරන්න.</p>
+                <div class="pin-verification">
+                    <label><strong>PIN අංකය</strong></label>
+                    <input type="text" id="paymentPinInput" placeholder="WhatsApp PIN එක">
+                    <button id="submitPinBtn">ගෙවීම තහවුරු කරන්න</button>
+                </div>
+            </div>
+            <div class="payment-methods">
+                <h4><i class="fas fa-credit-card"></i> අමතර ගෙවීම් ක්‍රම</h4>
+                <button id="cardPayBtn"><i class="fas fa-credit-card"></i> කාඩ් පේමන්ට්</button>
+                <button id="onlineBankBtn"><i class="fas fa-university"></i> ඔන්ලයින් බැංකුකරණය</button>
+                <button id="cryptoPayBtn"><i class="fab fa-bitcoin"></i> ක්‍රිප්ටෝ කරන්සි (90% වටිනාකම)</button>
+                <hr>
+                <p><strong>ලකුණු පද්ධතිය:</strong> 1 ලකුණ = රු. 0.80. ගෙවීම් වලදී භාණ්ඩයේ 1% ලකුණු ලැබේ (අවම ශත 80).</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Customer Auth -->
+<div id="authModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('authModal')">&times;</span>
+        <h3>පාරිභෝගික ගිණුම</h3>
+        <input type="text" id="authEmailPhone" placeholder="Email හෝ දුරකථන අංකය">
+        <input type="text" id="authOtp" placeholder="OTP කේතය">
+        <button id="sendOtpBtn">OTP එවන්න</button>
+        <button id="verifyOtpBtn">ගිණුම ආරම්භ කරන්න</button>
+    </div>
+</div>
+
+<!-- Admin Login Modal (PIN not displayed anywhere) -->
+<div id="adminModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('adminModal')">&times;</span>
+        <h3>ඇඩ්මින් ප්‍රවේශය</h3>
+        <input type="password" id="adminPin" placeholder="PIN අංකය">
+        <button id="verifyAdminBtn">තහවුරු කරන්න</button>
+        <p id="adminMsg" style="color:red;"></p>
+    </div>
+</div>
+
+<script>
+    // ---------- Global Data ----------
+    let products = [];
+    let currentCustomer = null;
+    let adminLogged = false;
+    let pendingPinPayment = null;
+    let generatedPinForProduct = null;
+    let fbLoggedIn = false;  // mock facebook login state
+
+    // Load products from localStorage
+    function loadProducts() {
+        const stored = localStorage.getItem('sun_products');
+        if(stored) products = JSON.parse(stored);
+        else {
+            products = [
+                { id: 1, name: "රන්වන් මල් රාමුව", price: 2500, img: "https://via.placeholder.com/300x180?text=Golden+Frame", desc: "ලස්සන පොටෝ ප්‍රේම්" },
+                { id: 2, name: "හදවත් තෑගි කට්ටලය", price: 1800, img: "https://via.placeholder.com/300x180?text=Gift+Set", desc: "සුවිශේෂී තෑග්ග" },
+                { id: 3, name: "විවාහ ඡායාරූප රාමුව", price: 4200, img: "https://via.placeholder.com/300x180?text=Wedding+Frame", desc: "Premium quality" },
+                { id: 4, name: "තෑගි බෑග් සෙට්", price: 950, img: "https://via.placeholder.com/300x180?text=Gift+Bag", desc: "අලංකාර බෑග්" }
+            ];
+            saveProducts();
+        }
+        renderProducts();
+    }
+    function saveProducts() { localStorage.setItem('sun_products', JSON.stringify(products)); }
+
+    function renderProducts() {
+        const container = document.getElementById('productList');
+        if(!container) return;
+        container.innerHTML = '';
+        products.forEach(prod => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${prod.img || 'https://via.placeholder.com/300x180'}" class="product-img" alt="${prod.name}">
+                <div class="product-info">
+                    <div class="product-title">${prod.name}</div>
+                    <div class="product-price">රු. ${prod.price.toFixed(2)}</div>
+                    <div class="product-desc">${prod.desc || 'ගුණාත්මක භාණ්ඩයකි'}</div>
+                    <div class="payment-buttons">
+                        <button class="pay-btn card-btn" data-id="${prod.id}" data-method="card"><i class="fas fa-credit-card"></i> කාඩ්</button>
+                        <button class="pay-btn pin-btn" data-id="${prod.id}" data-method="pin"><i class="fas fa-key"></i> PIN</button>
+                        <button class="pay-btn points-btn" data-id="${prod.id}" data-method="points"><i class="fas fa-coins"></i> ලකුණු</button>
+                    </div>
+                    <div class="point-value">මෙයින් ලැබෙන ලකුණු: ${Math.max(1, Math.floor((prod.price * 0.01) / 0.8))} pts (රු. ${(Math.max(1, Math.floor((prod.price * 0.01) / 0.8))*0.8).toFixed(2)})</div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+        // attach events to all payment buttons
+        document.querySelectorAll('.pay-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const productId = parseInt(btn.dataset.id);
+                const method = btn.dataset.method;
+                const product = products.find(p => p.id === productId);
+                if(!product) return;
+                if(method === 'card') handleCardPayment(product);
+                else if(method === 'pin') handlePinPaymentRequest(product);
+                else if(method === 'points') handlePointsPayment(product);
+            });
+        });
+        if(adminLogged) renderAdminProductList();
+    }
+
+    // Payment handlers (same as before)
+    function handleCardPayment(product) {
+        if(!currentCustomer) { alert("කරුණාකර පළමුව ගිණුමක් සාදන්න."); return; }
+        alert(`කාඩ් ගෙවීම: රු. ${product.price} - සාර්ථකයි.`);
+        addPointsForPurchase(product);
+    }
+    function handlePinPaymentRequest(product) {
+        if(!currentCustomer) { alert("ගිණුමක් අවශ්‍යයි."); return; }
+        const generatedPin = Math.floor(100000 + Math.random() * 900000);
+        generatedPinForProduct = { productId: product.id, pin: generatedPin };
+        pendingPinPayment = product.id;
+        alert(`WhatsApp වෙත PIN ${generatedPin} යවන ලදි. දකුණු තීරුවේ ඇතුළත් කරන්න.`);
+        window.open(`https://wa.me/?text=ගෙවීම්%20PIN%20${generatedPin}%20${product.name}`, '_blank');
+    }
+    document.getElementById('submitPinBtn')?.addEventListener('click', () => {
+        const enteredPin = document.getElementById('paymentPinInput').value;
+        if(!pendingPinPayment) { alert("පළමුව 'PIN ගෙවීම' ඔබන්න."); return; }
+        if(generatedPinForProduct && generatedPinForProduct.productId === pendingPinPayment && generatedPinForProduct.pin == enteredPin) {
+            const product = products.find(p => p.id === pendingPinPayment);
+            if(product && currentCustomer) {
+                addPointsForPurchase(product);
+                alert(`PIN ගෙවීම සාර්ථකයි! ලකුණු එකතු විය.`);
+                pendingPinPayment = null;
+                generatedPinForProduct = null;
+                document.getElementById('paymentPinInput').value = '';
+            } else alert("ගිණුම හමු නොවීය.");
+        } else alert("PIN වැරදියි.");
+    });
+    function handlePointsPayment(product) {
+        if(!currentCustomer) { alert("ගිණුමක් අවශ්‍යයි."); return; }
+        const pointsNeeded = Math.ceil(product.price / 0.8);
+        if(currentCustomer.points >= pointsNeeded) {
+            if(confirm(`ලකුණු ${pointsNeeded} ක් භාවිතා කර ගෙවීමට අවශ්‍යද? (ඔබ සතුව: ${currentCustomer.points})`)) {
+                currentCustomer.points -= pointsNeeded;
+                localStorage.setItem('sun_customer', JSON.stringify(currentCustomer));
+                updatePointsUI();
+                alert(`ලකුණු ගෙවීම සාර්ථකයි! ඉතිරි ලකුණු: ${currentCustomer.points}`);
+            }
+        } else alert(`ප්‍රමාණවත් ලකුණු නොමැත. අවශ්‍යයි ${pointsNeeded}, ඔබ සතුව ${currentCustomer.points}.`);
+    }
+    function addPointsForPurchase(product) {
+        if(!currentCustomer) return;
+        let pointsEarned = Math.floor((product.price * 0.01) / 0.8);
+        if(pointsEarned < 1) pointsEarned = 1;
+        currentCustomer.points += pointsEarned;
+        localStorage.setItem('sun_customer', JSON.stringify(currentCustomer));
+        updatePointsUI();
+        alert(`ලකුණු ${pointsEarned} ක් එකතු විය!`);
+    }
+
+    // Customer Auth
+    let sentOtp = null;
+    document.getElementById('sendOtpBtn')?.addEventListener('click', () => {
+        const contact = document.getElementById('authEmailPhone').value;
+        if(!contact) return alert("Email හෝ දුරකථන අංකය ඇතුළත් කරන්න");
+        sentOtp = "123456";
+        alert(`OTP ${sentOtp} (demo) යවන ලදි.`);
+    });
+    document.getElementById('verifyOtpBtn')?.addEventListener('click', () => {
+        const enteredOtp = document.getElementById('authOtp').value;
+        if(enteredOtp === sentOtp && sentOtp) {
+            const contact = document.getElementById('authEmailPhone').value;
+            let storedCustomer = localStorage.getItem('sun_customer');
+            if(storedCustomer) {
+                currentCustomer = JSON.parse(storedCustomer);
+                if(currentCustomer.emailOrPhone !== contact) {
+                    currentCustomer = { id: Date.now(), emailOrPhone: contact, points: 0 };
+                    localStorage.setItem('sun_customer', JSON.stringify(currentCustomer));
+                }
+            } else {
+                currentCustomer = { id: Date.now(), emailOrPhone: contact, points: 0 };
+                localStorage.setItem('sun_customer', JSON.stringify(currentCustomer));
+            }
+            updatePointsUI();
+            closeModal('authModal');
+            alert("ගිණුම සාර්ථකයි!");
+        } else alert("OTP වැරදියි.");
+    });
+    function updatePointsUI() {
+        if(currentCustomer) {
+            document.getElementById('customerStatus').innerHTML = `<i class="fas fa-user"></i> ${currentCustomer.emailOrPhone}`;
+            document.getElementById('pointsDisplay').style.display = 'inline-block';
+            document.getElementById('pointsDisplay').innerText = `Points: ${currentCustomer.points}`;
+        } else {
+            document.getElementById('customerStatus').innerHTML = `පිවිසෙන්න / ලියාපදිංචි`;
+            document.getElementById('pointsDisplay').style.display = 'none';
+        }
+    }
+
+    // Admin Functions (PIN hidden, not displayed)
+    document.getElementById('verifyAdminBtn')?.addEventListener('click', () => {
+        const pin = document.getElementById('adminPin').value;
+        if(pin === "19910611") {   // Admin PIN is only here, never shown on UI
+            adminLogged = true;
+            document.getElementById('adminPanel').style.display = 'block';
+            closeModal('adminModal');
+            renderAdminProductList();
+            alert("ඇඩ්මින් ප්‍රවේශය හිමි විය.");
+        } else document.getElementById('adminMsg').innerText = "PIN වැරදියි!";
+    });
+    function renderAdminProductList() {
+        const container = document.getElementById('adminProductList');
+        if(!container) return;
+        container.innerHTML = '<h4>සියලු භාණ්ඩ කළමනාකරණය</h4>';
+        products.forEach(prod => {
+            const div = document.createElement('div');
+            div.style.borderBottom = '1px solid #ccc';
+            div.style.padding = '8px';
+            div.innerHTML = `
+                <strong>${prod.name}</strong> - රු.${prod.price}
+                <button class="editProdBtn" data-id="${prod.id}">සංස්කරණය</button>
+                <button class="delProdBtn" data-id="${prod.id}">මකන්න</button>
+                <input type="number" id="discount-${prod.id}" placeholder="වට්ටම් %" style="width:80px;">
+                <button class="applyDiscountBtn" data-id="${prod.id}">වට්ටම් යොදන්න</button>
+            `;
+            container.appendChild(div);
+        });
+        // attach admin actions
+        document.querySelectorAll('.delProdBtn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id);
+                products = products.filter(p => p.id !== id);
+                saveProducts();
+                renderProducts();
+                renderAdminProductList();
+            });
+        });
+        document.querySelectorAll('.editProdBtn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id);
+                const newName = prompt("නව නම:");
+                const newPrice = parseFloat(prompt("නව මිල:"));
+                if(newName && !isNaN(newPrice)) {
+                    const index = products.findIndex(p=>p.id===id);
+                    if(index!==-1) { products[index].name = newName; products[index].price = newPrice; saveProducts(); renderProducts(); renderAdminProductList(); }
+                }
+            });
+        });
+        document.querySelectorAll('.applyDiscountBtn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id);
+                const discountPercent = parseFloat(document.getElementById(`discount-${id}`).value);
+                if(!isNaN(discountPercent) && discountPercent>0) {
+                    const index = products.findIndex(p=>p.id===id);
+                    if(index!==-1) {
+                        let newPrice = products[index].price * (1 - discountPercent/100);
+                        products[index].price = Math.round(newPrice);
+                        saveProducts();
+                        renderProducts();
+                        renderAdminProductList();
+                        alert(`වට්ටම් යොදන ලදි! නව මිල: ${products[index].price}`);
+                    }
+                }
+            });
+        });
+    }
+    // Add new product
+    document.getElementById('addProductBtn')?.addEventListener('click', () => {
+        const name = document.getElementById('newProductName').value;
+        const price = parseFloat(document.getElementById('newProductPrice').value);
+        const img = document.getElementById('newProductImg').value || "https://via.placeholder.com/300x180";
+        const desc = document.getElementById('newProductDesc').value || "අලුත් භාණ්ඩයක්";
+        if(name && !isNaN(price)) {
+            const newId = Date.now();
+            products.push({ id: newId, name, price, img, desc });
+            saveProducts();
+            renderProducts();
+            renderAdminProductList();
+            document.getElementById('newProductName').value = '';
+            document.getElementById('newProductPrice').value = '';
+            document.getElementById('newProductImg').value = '';
+            document.getElementById('newProductDesc').value = '';
+            alert("භාණ්ඩය එකතු කරන ලදි!");
+        } else alert("නම සහ මිල අනිවාර්යයි");
+    });
+
+    // Facebook mock login (within left column)
+    document.getElementById('mockFbLoginBtn')?.addEventListener('click', () => {
+        const email = document.getElementById('fbEmail').value;
+        const pass = document.getElementById('fbPassword').value;
+        if(email && pass) {
+            fbLoggedIn = true;
+            document.getElementById('fbLoginBox').innerHTML = `
+                <div class="fb-loggedin">
+                    <i class="fas fa-check-circle"></i> Facebook ලෙස පිවිසියා: ${email}<br>
+                    <button id="fbLogoutBtn" style="background:#ccc; color:black;">ඉවත් වන්න</button>
+                </div>
+            `;
+            document.getElementById('fbLogoutBtn')?.addEventListener('click', () => {
+                fbLoggedIn = false;
+                document.getElementById('fbLoginBox').innerHTML = `
+                    <i class="fab fa-facebook" style="font-size:48px; color:#4267B2;"></i>
+                    <p>Facebook ගිණුමට පිවිසෙන්න</p>
+                    <div class="fb-login-form">
+                        <input type="text" id="fbEmail" placeholder="Facebook Email/Phone">
+                        <input type="password" id="fbPassword" placeholder="මුරපදය">
+                        <button id="mockFbLoginBtn">ලොග් වන්න</button>
+                    </div>
+                `;
+                document.getElementById('mockFbLoginBtn')?.addEventListener('click', arguments.callee);
+            });
+        } else alert("Facebook email සහ password ඇතුළත් කරන්න (demo)");
+    });
+
+    // Extra payment method simulators
+    document.getElementById('cardPayBtn')?.addEventListener('click', () => alert("කාඩ් ගෙවීම් ද්වාරය (demo)"));
+    document.getElementById('onlineBankBtn')?.addEventListener('click', () => alert("ඔන්ලයින් බැංකුකරණය (demo)"));
+    document.getElementById('cryptoPayBtn')?.addEventListener('click', () => alert("ක්‍රිප්ටෝ ගෙවීම: 90% වටිනාකම"));
+
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    document.getElementById('businessLoginBtn').onclick = () => document.getElementById('adminModal').style.display = 'flex';
+    document.getElementById('customerInfoBtn').onclick = () => {
+        if(currentCustomer) alert(`ඔබගේ ලකුණු: ${currentCustomer.points}`);
+        else document.getElementById('authModal').style.display = 'flex';
+    };
+    document.querySelectorAll('.close').forEach(el => el.onclick = function() { this.closest('.modal').style.display = 'none'; });
+    window.onclick = function(e) { if(e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+
+    const storedCust = localStorage.getItem('sun_customer');
+    if(storedCust) { currentCustomer = JSON.parse(storedCust); updatePointsUI(); }
+    loadProducts();
+</script>
+</body>
+</html>
